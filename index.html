@@ -149,10 +149,10 @@ setInterval(chalkDust,1400);
  while((n=walker.nextNode())){
    const p=n.parentElement;
    if(!p||p.closest('script,style,svg,.vector-mark')) continue;
-   if(/[\\p{L}\\p{N}₀-₉]+⃗/u.test(n.nodeValue)) nodes.push(n);
+   if(/[\p{L}\p{N}₀-₉]+⃗/u.test(n.nodeValue)) nodes.push(n);
  }
  nodes.forEach(node=>{
-   const raw=node.nodeValue, re=/([\\p{L}\\p{N}₀-₉]+)⃗/gu, frag=document.createDocumentFragment();
+   const raw=node.nodeValue, re=/([\p{L}\p{N}₀-₉]+)⃗/gu, frag=document.createDocumentFragment();
    let last=0,m;
    while((m=re.exec(raw))){
      frag.appendChild(document.createTextNode(raw.slice(last,m.index)));
