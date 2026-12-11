@@ -14,6 +14,39 @@
 @media(max-width:760px){.cover-grid,.two-col{grid-template-columns:1fr}.cover-art{min-height:270px}.orbit{width:245px}.three-col{grid-template-columns:1fr 1fr}.slide{padding:25px 20px 105px;align-items:flex-start}.slide-inner{margin:auto 0}.slide h1{font-size:clamp(42px,12vw,70px)}.diagram{min-height:190px}.diagram svg{max-height:220px}.hint{display:none}.controls{padding:10px 12px}.navbtn{padding:10px 12px}.dots{max-width:25vw}.quiz-options{grid-template-columns:1fr 1fr}}
 @media(max-width:440px){.three-col{grid-template-columns:1fr 1fr;gap:9px}.card{padding:14px;min-height:135px}.card h3{font-size:14px}.card p{font-size:12px}.quiz-options{grid-template-columns:1fr}.counter{min-width:50px}.control-left,.control-right{gap:6px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* VECTO CLASSROOM REDESIGN */
+:root{--night:#102f27;--navy:#174336;--blue:#d9e5d5;--cyan:#c4dfc7;--gold:#f0d477;--pink:#eeb7a5;--paper:#f5ebd2;--ink:#233b30;--muted:#68786c;--line:#ded7c4}
+body{background:#102f27}
+.deck{background:radial-gradient(ellipse at 15% 15%,#2b5947 0,transparent 37%),radial-gradient(ellipse at 90% 85%,#315c47 0,transparent 34%),#14392e}
+.deck:before{opacity:.12;background-image:radial-gradient(#f4f0df 1px,transparent 1px);background-size:24px 24px}
+.slide{background-image:linear-gradient(90deg,#f5ebd20a 1px,transparent 1px),linear-gradient(#f5ebd20a 1px,transparent 1px);background-size:34px 34px}
+.slide h1 .shine{background:linear-gradient(100deg,#f7f1df 5%,#f0d477 35%,#c4dfc7 68%,#f7f1df 95%);background-size:220% auto}
+.kicker,.mini-label{color:#f0d477}
+.paper{background:#f5ebd2;color:#233b30;border-radius:7px;box-shadow:7px 8px 0 #0b261f}
+.paper:after{background:linear-gradient(#f0d477,#eeb7a5,#c4dfc7)}
+.paper p,.paper li{color:#536456}
+.glass,.card{background:#f5ebd20d;border-color:#f5ebd244}
+.diagram{background:linear-gradient(145deg,#f3eedf,#e5eddf)}
+.formula{background:#f0d477;color:#203a2e}
+.formula.dark{background:#f5ebd213;color:#f7f1df;border-color:#f5ebd255}
+.note{border-left-color:#f0d477;background:#f0d47720;color:#fff0c7}
+.highlight{color:#c4dfc7}
+.controls{background:linear-gradient(transparent,#0a251feF 35%)}
+.navbtn.primary{background:#f0d477;color:#18382c;border-color:#f0d477}
+.progress{background:linear-gradient(90deg,#eeb7a5,#f0d477,#c4dfc7)}
+.dot.active{background:#f0d477}
+.card:hover{background:#f5ebd21a}
+.chalk-dust{position:fixed;z-index:5;top:-14px;width:5px;height:5px;border-radius:50%;background:#f5ebd2;opacity:.5;pointer-events:none;animation:dustFall linear forwards}
+@keyframes dustFall{to{transform:translateY(110vh) translateX(35px);opacity:0}}
+.treasure-panel{max-width:800px;margin:auto;background:#f5ebd2;color:#233b30;border-radius:14px;padding:clamp(18px,3vw,30px);box-shadow:9px 10px 0 #0b261f}
+.treasure-panel p{color:#4e6254;line-height:1.7}
+.treasure-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.treasure-options button{border:2px solid #bdcbb8;background:#e4ebdc;color:#263f32;padding:13px;border-radius:11px;text-align:left;font:600 14px 'Be Vietnam Pro';cursor:pointer}
+.treasure-options button:hover{background:#f0d477}
+.treasure-options button:disabled{opacity:.7;cursor:default}
+@media(max-width:600px){.treasure-options{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -39,9 +72,12 @@
 <section class="slide" data-title="Ví dụ minh họa"><div class="slide-inner two-col"><div><div class="kicker">15 · CÙNG GIẢI MỘT VÍ DỤ</div><h2>Thử áp dụng nhé!</h2><p class="lead">Cho A(1;2), B(4;6). Hãy xác định tọa độ và độ dài của vectơ AB⃗.</p><div class="paper"><h3>Lời giải</h3><p><strong>Bước 1.</strong> Tọa độ vectơ:</p><div class="formula">AB⃗ = (4−1; 6−2) = (3;4)</div><p><strong>Bước 2.</strong> Tính độ dài:</p><div class="formula">|AB⃗| = √(3²+4²) = 5</div><p>Vậy AB⃗ = (3;4) và |AB⃗| = 5.</p></div></div><div class="diagram"><svg viewBox="0 0 430 280"><path d="M45 235H390M80 255V20" stroke="#6b839d" stroke-width="2"/><path d="M80 235L300 55" stroke="#315d9d" stroke-width="6"/><path d="M300 55V235M80 55H300" stroke="#e4a62e" stroke-width="2" stroke-dasharray="6 5"/><circle cx="135" cy="175" r="6" fill="#e78aaa"/><circle cx="300" cy="55" r="6" fill="#168d8b"/><g fill="#203d63" font-size="18" font-weight="700"><text x="113" y="170">A(1;2)</text><text x="305" y="50">B(4;6)</text><text x="184" y="110">AB⃗</text></g></svg></div></div></section>
 <section class="slide" data-title="Kiểm tra nhanh"><div class="slide-inner quiz-box"><div class="kicker">16 · MINI GAME — MỞ KHÓA KIẾN THỨC</div><h2>Đến lượt bạn rồi!</h2><p class="lead">Chọn đáp án đúng cho từng câu hỏi. Mỗi câu đúng được 1 điểm — cùng xem bạn mở khóa được bao nhiêu nhé!</p><div class="glass" style="margin-top:22px"><div class="pillrow" style="justify-content:space-between"><span class="tag" id="q-progress">Câu 1 / 5</span><span class="score" id="score">Điểm: 0</span></div><h3 id="q-text" style="font-size:clamp(19px,3vw,26px);line-height:1.5;margin:18px 0">Vectơ là gì?</h3><div class="quiz-options" id="q-options"></div><div class="feedback" id="q-feedback" aria-live="polite">Chọn một đáp án để kiểm tra nhé.</div><button class="navbtn primary" id="q-next" disabled>Câu tiếp theo →</button></div></div></section>
 <section class="slide" data-title="Tổng kết"><div class="slide-inner"><div class="kicker">17 · KHÉP LẠI HÀNH TRÌNH</div><h2>Gói gọn thế giới Vectơ</h2><p class="lead">Trước khi kết thúc, hãy cùng nhìn lại những chiếc chìa khóa quan trọng nhất.</p><div class="two-col" style="margin-top:24px"><div class="glass"><div class="step"><b>01</b><p>Vectơ là đoạn thẳng có hướng; gồm điểm đầu, điểm cuối, phương, hướng và độ dài.</p></div><div class="step"><b>02</b><p>Hai vectơ bằng nhau khi cùng hướng và cùng độ dài; vectơ đối thì ngược hướng.</p></div><div class="step"><b>03</b><p>Cộng, trừ vectơ có thể thực hiện bằng quy tắc ba điểm và hình bình hành.</p></div><div class="step"><b>04</b><p>Phép nhân với số làm thay đổi độ dài và có thể đổi hướng vectơ.</p></div></div><div class="glass"><div class="step"><b>05</b><p>Tọa độ giúp tính toán vectơ nhanh chóng trong mặt phẳng Oxy.</p></div><div class="step"><b>06</b><p>Tích vô hướng kết nối độ dài và góc giữa hai vectơ.</p></div><div class="quote" style="margin-top:25px">“Hiểu một mũi tên — mở ra cả một hướng đi.”</div></div></div></div></section>
+
+<section class="slide" data-title="Truy tìm kho báu"><div class="slide-inner quiz-box"><div class="kicker">18 · NHIỆM VỤ ĐẶC BIỆT</div><h2>Truy tìm kho báu Vectơ</h2><p class="lead">Ba cánh cửa đang khóa chiếc rương công thức. Mỗi câu trả lời đúng hé lộ một ký hiệu. Ghép các ký hiệu để mở kho báu nhé!</p><div class="treasure-panel"><div style="font-size:38px">🗺️ 🧭 🗝️</div><div class="pillrow"><span class="tag" id="treasure-step">Cửa 1 / 3</span><span class="tag" id="treasure-code">Mật mã: □ □ □</span></div><h3 id="treasure-question" style="color:#294b39;font-size:21px;line-height:1.5">Nếu A(1;2), B(4;6), tọa độ vectơ AB là gì?</h3><div class="treasure-options" id="treasure-options"></div><p id="treasure-feedback" aria-live="polite">Chọn đáp án để tìm mảnh bản đồ đầu tiên.</p><button class="navbtn primary" id="treasure-reset" style="background:#f0d477;color:#19392d">↻ Chơi lại</button></div></div></section>
+<section class="slide" data-title="Lời nhắn học tập"><div class="slide-inner" style="max-width:900px"><div class="kicker">19 · MỘT GÓC NHỎ ĐỂ ÔN TẬP</div><h2>Đừng học thuộc công thức một cách máy móc</h2><div class="two-col"><div class="glass"><div class="step"><b>1</b><p>Đọc đề và xác định đối tượng là điểm, đoạn thẳng hay vectơ.</p></div><div class="step"><b>2</b><p>Vẽ hình, đánh dấu điểm đầu – điểm cuối và hướng của vectơ.</p></div><div class="step"><b>3</b><p>Chọn quy tắc hình học hoặc biểu thức tọa độ phù hợp.</p></div><div class="step"><b>4</b><p>Kiểm tra dấu, thứ tự tọa độ và ý nghĩa của kết quả.</p></div></div><div class="paper"><div class="mini-label">Mẹo ghi nhớ</div><p class="quote" style="color:#345b45">“Hình vẽ giúp hiểu — công thức giúp tính — lời giải giúp kết nối.”</p><p>Hãy dùng website tài liệu đi kèm để xem giải thích, ví dụ từng bước và đánh dấu phần cần hỏi lại.</p><a href="https://ngoanhh65.github.io/thuyet-trinh-toan-10-vecto-tai-lieu/" style="display:inline-block;color:#28563f;font-weight:800">Mở sổ tay Vectơ →</a></div></div></div></section>
 <section class="slide" data-title="Kết thúc"><div class="slide-inner" style="text-align:center;max-width:850px"><div class="kicker">✦ THE END · THANK YOU</div><h1 style="font-size:clamp(48px,9vw,105px)">CẢM ƠN<br><span class="shine">CÁC BẠN!</span></h1><p class="lead" style="margin:0 auto">Hy vọng sau hành trình này, mỗi khi nhìn thấy một mũi tên, chúng ta sẽ nhớ rằng Toán học luôn có cách mô tả thế giới thật thú vị.</p><div class="quote" style="margin-top:30px">Còn câu hỏi nào về Vectơ không nhỉ?</div><div class="pillrow" style="justify-content:center;margin-top:24px"><span class="tag">✦ Quan sát</span><span class="tag">✦ Tư duy</span><span class="tag">✦ Khám phá</span></div><div style="margin-top:32px"><button class="navbtn primary" onclick="goTo(0)">↻ Xem lại từ đầu</button></div></div></section>
 </div>
-<div class="controls"><div class="control-left"><button class="navbtn" id="prev" aria-label="Slide trước">← Trước</button><span class="counter" id="counter">01 / 19</span><button class="navbtn primary" id="next" aria-label="Slide tiếp theo">Tiếp →</button></div><div class="dots" id="dots" aria-label="Chọn trang trình chiếu"></div><div class="control-right"><span class="hint">← → chuyển trang · Space tiếp · F toàn màn hình</span><button class="navbtn" id="full" title="Toàn màn hình">⛶</button></div></div>
+<div class="controls"><div class="control-left"><button class="navbtn" id="prev" aria-label="Slide trước">← Trước</button><span class="counter" id="counter">01 / 19</span><button class="navbtn primary" id="next" aria-label="Slide tiếp theo">Tiếp →</button></div><div class="dots" id="dots" aria-label="Chọn trang trình chiếu"></div><div class="control-right"><span class="hint">← → chuyển trang · Space tiếp · F toàn màn hình</span><button class="navbtn" id="toc-open" title="Mục lục">☰ Mục lục</button><button class="navbtn" id="full" title="Toàn màn hình">⛶</button></div></div>
 <div class="progress" id="progress"></div>
 <script>
 const slides=[...document.querySelectorAll('.slide')];let current=0;const $=id=>document.getElementById(id);
@@ -59,10 +95,39 @@ const questions=[
 ];
 function renderQuestion(){quizStarted=true;answered=false;const q=questions[qIndex];$('q-progress').textContent='Câu '+(qIndex+1)+' / '+questions.length;$('q-text').textContent=q.q;$('q-feedback').textContent='Chọn một đáp án để kiểm tra nhé.';$('q-next').disabled=true;$('q-next').textContent=qIndex===questions.length-1?'Xem kết quả ★':'Câu tiếp theo →';$('q-options').innerHTML='';q.a.forEach((label,i)=>{const b=document.createElement('button');b.className='option';b.textContent=String.fromCharCode(65+i)+'. '+label;b.addEventListener('click',()=>answer(i));$('q-options').appendChild(b)});}
 function answer(i){if(answered)return;answered=true;const q=questions[qIndex],buttons=[...$('q-options').children],ok=i===q.c;if(ok)points++;buttons.forEach((b,j)=>{b.disabled=true;if(j===q.c)b.classList.add('correct');else if(j===i)b.classList.add('wrong')});$('score').textContent='Điểm: '+points;$('q-feedback').textContent=(ok?'✓ Chính xác! ':'Chưa đúng rồi. ')+q.why;$('q-next').disabled=false;}
-$('q-next').addEventListener('click',()=>{if(!answered)return;if(qIndex<questions.length-1){qIndex++;renderQuestion()}else{const percent=Math.round(points/questions.length*100);$('q-progress').textContent='Hoàn thành';$('q-text').textContent='Bạn đã hoàn thành thử thách!';$('q-options').innerHTML='<div class="paper" style="grid-column:1/-1;text-align:center"><div class="big-number">'+points+'/'+questions.length+'</div><h3>'+ (points===5?'Xuất sắc! Bạn đã nắm rất chắc kiến thức.':points>=3?'Làm tốt lắm! Hãy xem lại những phần còn nhầm nhé.':'Đừng lo, hãy ôn lại các slide rồi thử lại nhé!')+'</h3><p>Kết quả của bạn: '+percent+'% câu trả lời đúng.</p><button class="navbtn primary" id="retry">↻ Chơi lại</button></div>';$('q-feedback').textContent='';$('q-next').disabled=true;$('q-next').style.display='none';$('retry').addEventListener('click',()=>{qIndex=0;points=0;$('score').textContent='Điểm: 0';$('q-next').style.display='inline-block';renderQuestion()});if(points>=4)celebrate();}});
+$('q-next').addEventListener('click',()=>{if(!answered)return;if(qIndex<questions.length-1){qIndex++;renderQuestion()}else{const percent=Math.round(points/questions.length*100);$('q-progress').textContent='Hoàn thành';$('q-text').textContent='Bạn đã hoàn thành thử thách!';$('q-options').innerHTML='<div class="paper" style="grid-column:1/-1;text-align:center"><div class="big-number">'+points+'/'+questions.length+'</div><h3>'+ (points===12?'Xuất sắc! Bạn đã nắm rất chắc kiến thức.':points>=8?'Làm tốt lắm! Hãy xem lại những phần còn nhầm nhé.':'Đừng lo, hãy ôn lại các slide rồi thử lại nhé!')+'</h3><p>Kết quả của bạn: '+percent+'% câu trả lời đúng.</p><button class="navbtn primary" id="retry">↻ Chơi lại</button></div>';$('q-feedback').textContent='';$('q-next').disabled=true;$('q-next').style.display='none';$('retry').addEventListener('click',()=>{qIndex=0;points=0;$('score').textContent='Điểm: 0';$('q-next').style.display='inline-block';renderQuestion()});if(points>=4)celebrate();}});
 $('prev').disabled=true;$('counter').textContent='01 / '+String(slides.length).padStart(2,'0');$('progress').style.width=(1/slides.length*100)+'%';
 function celebrate(){const symbols=['✦','✧','✿','★','✴'];for(let i=0;i<30;i++){const el=document.createElement('span');el.className='confetti';el.textContent=symbols[Math.floor(Math.random()*symbols.length)];el.style.left=Math.random()*100+'vw';el.style.animationDuration=(2.8+Math.random()*2.8)+'s';el.style.animationDelay=Math.random()*.6+'s';el.style.color=['#ffd66b','#76e4df','#ff8fb8','#fff'][i%4];document.body.appendChild(el);setTimeout(()=>el.remove(),6200)}}
 document.querySelectorAll('.orbit').forEach(el=>{for(let i=0;i<10;i++){const s=document.createElement('i');s.className='spark';s.style.left=(10+Math.random()*80)+'%';s.style.top=(10+Math.random()*80)+'%';s.style.animationDelay=Math.random()*2+'s';el.appendChild(s)}});
+
+const tocButton=document.getElementById('toc-open');
+if(tocButton){
+ const drawer=document.createElement('div');drawer.id='slide-toc';drawer.style.cssText='position:fixed;z-index:60;inset:0;background:#071d18dd;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(8px)';
+ drawer.innerHTML='<div style="background:#f5ebd2;color:#203a2e;border-radius:16px;padding:24px;max-width:620px;width:100%;max-height:80vh;overflow:auto;box-shadow:9px 10px 0 #071d18"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;font-size:25px">Mục lục hành trình</h2><button id="toc-close" class="navbtn primary">Đóng ✕</button></div><div id="toc-items" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px"></div></div>';
+ document.body.appendChild(drawer);
+ const list=drawer.querySelector('#toc-items');
+ slides.forEach((s,i)=>{const b=document.createElement('button');b.textContent=String(i+1).padStart(2,'0')+' · '+s.dataset.title;b.style.cssText='text-align:left;padding:11px;border:1px solid #c7d2c3;border-radius:9px;background:#fff9e9;color:#294838;cursor:pointer;font:600 13px "Be Vietnam Pro"';b.onclick=()=>{drawer.style.display='none';goTo(i)};list.appendChild(b)});
+ tocButton.onclick=()=>drawer.style.display='flex';drawer.querySelector('#toc-close').onclick=()=>drawer.style.display='none';drawer.onclick=e=>{if(e.target===drawer)drawer.style.display='none'};
+}
+const treasureQs=[
+{q:'Nếu A(1;2), B(4;6), tọa độ AB⃗ là gì?',a:['(3;4)','(5;8)','(−3;−4)','(4;3)'],c:0,clue:'V'},
+{q:'Đẳng thức nào đúng theo quy tắc ba điểm?',a:['AB⃗+BC⃗=AC⃗','AB⃗+AC⃗=BC⃗','AC⃗+BC⃗=AB⃗','AB⃗−BC⃗=AC⃗'],c:0,clue:'E'},
+{q:'Cho a⃗=(2;−1), b⃗=(3;4). Tích vô hướng bằng?',a:['2','−2','10','14'],c:0,clue:'C'}
+];
+let tq=0,treasureOpen=false;
+function drawTreasure(){
+ const q=treasureQs[tq];const title=document.getElementById('treasure-question');if(!title)return;
+ document.getElementById('treasure-step').textContent='Cửa '+(tq+1)+' / 3';
+ title.textContent=q.q;document.getElementById('treasure-feedback').textContent='Chọn đáp án để tìm mảnh bản đồ.';
+ const code=treasureQs.slice(0,tq).map(x=>x.clue).join(' ')+' '+ '□ '.repeat(3-tq);
+ document.getElementById('treasure-code').textContent='Mật mã: '+code;
+ const box=document.getElementById('treasure-options');box.innerHTML='';
+ q.a.forEach((a,i)=>{const b=document.createElement('button');b.textContent=String.fromCharCode(65+i)+'. '+a;b.onclick=()=>{if(i===q.c){[...box.children].forEach(x=>x.disabled=true);document.getElementById('treasure-feedback').textContent='Mở khóa thành công! Bạn tìm được ký hiệu '+q.clue+'.';celebrate();setTimeout(()=>{if(tq<2){tq++;drawTreasure()}else{treasureOpen=true;title.textContent='Rương kho báu đã mở!';box.innerHTML='<div style="grid-column:1/-1;text-align:center;font-size:22px">🏆 HUY HIỆU NHÀ THÁM HIỂM VECTƠ</div>';document.getElementById('treasure-code').textContent='Mật mã: V · E · C';document.getElementById('treasure-feedback').textContent='Phần thưởng: bạn đã hoàn thành ba thử thách tư duy!';celebrate()}},850)}else{document.getElementById('treasure-feedback').textContent='Chưa đúng rồi — hãy nhớ “cuối trừ đầu” hoặc xem lại quy tắc nhé.';b.style.borderColor='#c66';}};box.appendChild(b)});
+}
+if(document.getElementById('treasure-reset')){document.getElementById('treasure-reset').onclick=()=>{tq=0;treasureOpen=false;drawTreasure()};drawTreasure()}
+function chalkDust(){for(let i=0;i<4;i++){const d=document.createElement('i');d.className='chalk-dust';d.style.left=Math.random()*100+'vw';d.style.animationDuration=(5+Math.random()*5)+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),11000)}}
+setInterval(chalkDust,1400);
+
 </script>
 </body>
 </html>
